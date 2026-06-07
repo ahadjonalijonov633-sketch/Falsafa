@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Falsafa Olamiga Sayohat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: #7a6020;
+  --ink: #0d0d0d;
+  --ink2: #141414;
+  --ink3: #1c1c1c;
+  --paper: #f5f0e8;
+  --paper2: #ede7d8;
+  --muted: #888070;
+  --text: #e8e0d0;
+  --text2: #b0a890;
+  --accent: #7ab3c8;
+  --red: #c87a6a;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 2.5rem;
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 500;
+  color: var(--gold); text-decoration: none; letter-spacing: 0.05em;
+}
+.nav-logo .phi { font-size: 1.8rem; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--text2); text-decoration: none; font-size: 0.82rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-quiz-btn {
+  background: var(--gold); color: var(--ink);
+  padding: 0.55rem 1.4rem; border: none; border-radius: 2px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+  letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-quiz-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ── HERO ── */
+#home {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 2rem 4rem;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 70%, rgba(122,179,200,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 50% at 80% 80%, rgba(200,122,106,0.03) 0%, transparent 60%);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.03;
+  background-image:
+    linear-gradient(var(--gold) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+  position: relative;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 300; line-height: 0.95;
+  color: var(--paper); margin-bottom: 0.4rem;
+  position: relative;
+}
+.hero-title em {
+  font-style: italic; color: var(--gold);
+  display: block;
+}
+.hero-subtitle {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic; font-size: 1.05rem;
+  color: var(--text2); margin: 2rem 0 3rem;
+  max-width: 520px; line-height: 1.7;
+  position: relative;
+}
+.hero-divider {
+  width: 80px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 3rem; position: relative;
+}
+.hero-cards {
+  display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;
+  position: relative; max-width: 700px;
+}
+.hero-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 1.2rem 1.8rem;
+  text-align: left; cursor: pointer;
+  transition: all 0.3s; min-width: 180px;
+  text-decoration: none; display: block;
+}
+.hero-card:hover {
+  background: rgba(201,168,76,0.07);
+  border-color: rgba(201,168,76,0.5);
+  transform: translateY(-3px);
+}
+.hero-card-label {
+  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold-dim); margin-bottom: 0.4rem;
+}
+.hero-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; color: var(--text); font-weight: 400;
+}
+.scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: var(--text2); font-size: 0.7rem; letter-spacing: 0.15em;
+  text-transform: uppercase; animation: bounce 2s ease-in-out infinite;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+/* ── SECTIONS COMMON ── */
+section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 300; color: var(--paper);
+  line-height: 1.1; margin-bottom: 0.5rem;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-rule {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 1.5rem 0 3rem;
+}
+
+/* ── FALSAFA NIMA ── */
+#nima .intro-text {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.25rem; font-style: italic;
+  color: var(--text2); line-height: 1.8; max-width: 680px;
+  margin-bottom: 4rem;
+}
+.definitions-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2px; background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.12);
+}
+.def-card {
+  background: var(--ink2); padding: 2.5rem;
+  transition: background 0.3s;
+}
+.def-card:hover { background: rgba(201,168,76,0.05); }
+.def-card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 300; color: rgba(201,168,76,0.15);
+  line-height: 1; margin-bottom: 1.2rem;
+}
+.def-card-source {
+  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.8rem;
+}
+.def-card-text {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic; font-size: 1rem; line-height: 1.75;
+  color: var(--text); margin-bottom: 1rem;
+}
+.def-card-trad {
+  font-size: 0.85rem; color: var(--text2); line-height: 1.6;
+}
+
+/* ── FAYLASUFLAR ── */
+#faylasuflar { max-width: 1200px; }
+.phil-filter {
+  display: flex; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap;
+}
+.phil-filter-btn {
+  padding: 0.5rem 1.2rem; border: 1px solid rgba(201,168,76,0.25);
+  background: transparent; color: var(--text2); cursor: pointer;
+  font-family: 'DM Sans'; font-size: 0.78rem; letter-spacing: 0.1em;
+  text-transform: uppercase; transition: all 0.2s;
+}
+.phil-filter-btn:hover, .phil-filter-btn.active {
+  background: var(--gold); color: var(--ink); border-color: var(--gold);
+}
+.phil-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px; background: rgba(255,255,255,0.04);
+}
+.phil-card {
+  background: var(--ink2); padding: 2rem;
+  cursor: pointer; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.phil-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--gold); transform: scaleY(0);
+  transition: transform 0.3s; transform-origin: bottom;
+}
+.phil-card:hover::before { transform: scaleY(1); }
+.phil-card:hover { background: rgba(201,168,76,0.04); }
+.phil-card-era {
+  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold-dim); margin-bottom: 0.5rem;
+}
+.phil-card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 400; color: var(--paper);
+  margin-bottom: 0.3rem;
+}
+.phil-card-region {
+  font-size: 0.8rem; color: var(--accent);
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+.phil-card-quote {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic; font-size: 0.88rem; line-height: 1.7;
+  color: var(--text2); margin-bottom: 1rem;
+  border-left: 2px solid rgba(201,168,76,0.3);
+  padding-left: 0.9rem;
+}
+.phil-card-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.tag {
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--gold-dim);
+}
+
+/* ── TARIX ── */
+#tarix { max-width: 900px; }
+.timeline {
+  position: relative; padding-left: 2.5rem;
+}
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 1px; background: linear-gradient(to bottom, transparent, var(--gold), var(--gold-dim), transparent);
+}
+.tl-item {
+  position: relative; padding: 0 0 4rem 2.5rem; cursor: pointer;
+}
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute; left: -2rem; top: 0.4rem;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--ink); border: 2px solid var(--gold);
+  transition: all 0.3s;
+}
+.tl-item:hover .tl-dot {
+  background: var(--gold); box-shadow: 0 0 16px rgba(201,168,76,0.5);
+}
+.tl-era {
+  font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.tl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 400; color: var(--paper);
+  margin-bottom: 0.8rem;
+}
+.tl-desc {
+  font-size: 0.9rem; line-height: 1.8; color: var(--text2);
+  max-width: 580px; margin-bottom: 1rem;
+}
+.tl-names {
+  display: flex; gap: 0.5rem; flex-wrap: wrap;
+}
+.tl-name {
+  font-size: 0.75rem; color: var(--gold-dim);
+  padding: 0.2rem 0.7rem; border: 1px solid rgba(201,168,76,0.15);
+}
+.tl-detail {
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+}
+.tl-detail.open { max-height: 300px; }
+.tl-detail-inner {
+  padding: 1.5rem; margin-top: 1rem;
+  background: rgba(201,168,76,0.04);
+  border-left: 2px solid rgba(201,168,76,0.3);
+  font-size: 0.9rem; line-height: 1.8; color: var(--text2);
+}
+
+/* ── LUG'AT ── */
+#lugat { max-width: 900px; }
+.search-wrap {
+  position: relative; margin-bottom: 3rem;
+}
+.search-input {
+  width: 100%; background: var(--ink3);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--text); font-family: 'DM Sans'; font-size: 1rem;
+  padding: 1rem 1rem 1rem 3rem;
+  outline: none; transition: border-color 0.3s;
+}
+.search-input:focus { border-color: var(--gold); }
+.search-icon {
+  position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+  color: var(--gold-dim); font-size: 1.1rem;
+}
+.glossary-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px; background: rgba(255,255,255,0.03);
+}
+.gloss-card {
+  background: var(--ink2); padding: 2rem;
+  transition: background 0.2s;
+}
+.gloss-card:hover { background: rgba(201,168,76,0.04); }
+.gloss-term {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem; font-weight: 400; color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+.gloss-origin {
+  font-size: 0.75rem; font-style: italic;
+  color: var(--muted); margin-bottom: 0.8rem;
+}
+.gloss-def {
+  font-size: 0.88rem; line-height: 1.75; color: var(--text2);
+}
+
+/* ── IQTIBOSLAR ── */
+#iqtiboslar { text-align: center; max-width: 900px; }
+.quote-carousel { position: relative; min-height: 280px; }
+.quote-slide {
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity 0.6s ease;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 2rem;
+}
+.quote-slide.active { opacity: 1; position: relative; }
+.quote-marks {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 6rem; line-height: 0.5;
+  color: rgba(201,168,76,0.15); margin-bottom: 1rem;
+}
+.quote-text-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 300; font-style: italic;
+  color: var(--paper); line-height: 1.5;
+  max-width: 700px; margin-bottom: 2rem;
+}
+.quote-author {
+  font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold);
+}
+.quote-nav {
+  display: flex; gap: 0.5rem; justify-content: center; margin-top: 2.5rem;
+}
+.quote-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(201,168,76,0.3); border: none; cursor: pointer;
+  transition: all 0.2s;
+}
+.quote-dot.active { background: var(--gold); transform: scale(1.4); }
+.quote-prev, .quote-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: none; border: 1px solid rgba(201,168,76,0.25);
+  color: var(--text2); width: 44px; height: 44px;
+  cursor: pointer; font-size: 1.2rem;
+  transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+}
+.quote-prev { left: 0; }
+.quote-next { right: 0; }
+.quote-prev:hover, .quote-next:hover {
+  background: rgba(201,168,76,0.1); color: var(--gold);
+}
+
+/* ── VIKTORINA ── */
+#viktorina-page {
+  display: none;
+  min-height: 100vh; padding: 6rem 2rem 4rem;
+  max-width: 800px; margin: 0 auto;
+}
+#viktorina-page.active { display: block; }
+.quiz-header {
+  text-align: center; margin-bottom: 3rem;
+}
+.quiz-progress-wrap {
+  margin-bottom: 2.5rem;
+}
+.quiz-progress-top {
+  display: flex; justify-content: space-between;
+  font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text2); margin-bottom: 0.8rem;
+}
+.quiz-progress-bar {
+  height: 2px; background: rgba(255,255,255,0.08);
+  position: relative;
+}
+.quiz-progress-fill {
+  height: 100%; background: var(--gold);
+  transition: width 0.5s ease;
+}
+.quiz-q-num {
+  font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.quiz-question {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem; font-weight: 400; line-height: 1.3;
+  color: var(--paper); margin-bottom: 2.5rem;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 0.8rem; }
+.quiz-option {
+  background: var(--ink2); border: 1px solid rgba(201,168,76,0.15);
+  padding: 1.2rem 1.5rem; cursor: pointer;
+  font-family: 'DM Sans'; font-size: 0.95rem;
+  color: var(--text); text-align: left;
+  transition: all 0.2s; display: flex; align-items: center; gap: 1rem;
+}
+.quiz-option-letter {
+  min-width: 28px; height: 28px;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; color: var(--gold-dim);
+  transition: all 0.2s;
+}
+.quiz-option:hover:not(.selected):not(.correct):not(.wrong) {
+  border-color: rgba(201,168,76,0.5);
+  background: rgba(201,168,76,0.05);
+}
+.quiz-option:hover:not(.selected):not(.correct):not(.wrong) .quiz-option-letter {
+  background: rgba(201,168,76,0.15); color: var(--gold);
+}
+.quiz-option.correct {
+  background: rgba(122,179,200,0.08);
+  border-color: rgba(122,179,200,0.4);
+  color: var(--accent);
+}
+.quiz-option.correct .quiz-option-letter { background: rgba(122,179,200,0.2); color: var(--accent); border-color: var(--accent); }
+.quiz-option.wrong {
+  background: rgba(200,122,106,0.06);
+  border-color: rgba(200,122,106,0.3);
+  color: rgba(200,122,106,0.8);
+}
+.quiz-option.wrong .quiz-option-letter { background: rgba(200,122,106,0.15); color: var(--red); border-color: var(--red); }
+.quiz-option.selected { cursor: default; pointer-events: none; }
+.quiz-feedback {
+  margin-top: 1.5rem; padding: 1.2rem 1.5rem;
+  font-size: 0.88rem; line-height: 1.7; color: var(--text2);
+  border-left: 2px solid rgba(201,168,76,0.3);
+  background: rgba(201,168,76,0.04);
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-next-btn {
+  margin-top: 2rem; background: var(--gold); color: var(--ink);
+  border: none; padding: 1rem 2.5rem; cursor: pointer;
+  font-family: 'DM Sans'; font-size: 0.85rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  display: none; transition: all 0.2s;
+}
+.quiz-next-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+.quiz-next-btn.show { display: inline-block; }
+
+/* Result screen */
+.quiz-result {
+  text-align: center; padding: 3rem 0; display: none;
+}
+.quiz-result.show { display: block; }
+.result-score-wrap {
+  position: relative; width: 160px; height: 160px; margin: 0 auto 2rem;
+}
+.result-circle {
+  position: relative; z-index: 2;
+  width: 160px; height: 160px; border-radius: 50%;
+  border: 2px solid rgba(201,168,76,0.25);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: var(--ink2);
+}
+.result-score-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 300; color: var(--gold);
+  line-height: 1;
+}
+.result-score-label {
+  font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--text2); margin-top: 0.3rem;
+}
+.result-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300; color: var(--paper);
+  margin-bottom: 0.8rem;
+}
+.result-desc { font-size: 0.95rem; color: var(--text2); margin-bottom: 2.5rem; }
+.result-breakdown {
+  display: flex; gap: 1px; margin: 2rem 0;
+  background: rgba(255,255,255,0.03);
+}
+.rb-item {
+  flex: 1; background: var(--ink2); padding: 1.5rem;
+  text-align: center;
+}
+.rb-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300;
+}
+.rb-num.correct { color: var(--accent); }
+.rb-num.wrong { color: var(--red); }
+.rb-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text2); margin-top: 0.3rem; }
+.result-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--gold); color: var(--ink);
+  border: none; padding: 0.9rem 2rem; cursor: pointer;
+  font-family: 'DM Sans'; font-size: 0.82rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: var(--gold-light); }
+.btn-secondary {
+  background: transparent; color: var(--text2);
+  border: 1px solid rgba(201,168,76,0.25);
+  padding: 0.9rem 2rem; cursor: pointer;
+  font-family: 'DM Sans'; font-size: 0.82rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid rgba(201,168,76,0.12);
+  padding: 4rem 2rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.footer-inner {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem;
+}
+.footer-brand .phi-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; color: var(--gold); line-height: 1;
+}
+.footer-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: var(--text); margin-top: 0.5rem;
+}
+.footer-brand-tagline {
+  font-size: 0.8rem; font-style: italic;
+  color: var(--text2); margin-top: 0.3rem;
+}
+.footer-col-title {
+  font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.7rem; }
+.footer-links a {
+  color: var(--text2); text-decoration: none; font-size: 0.88rem;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  margin-top: 3rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem; color: var(--muted);
+}
+.back-top {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--gold); color: var(--ink);
+  border: none; cursor: pointer; font-size: 1.1rem;
+  transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+}
+.back-top:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+/* ── MAIN PAGE ── */
+#main-page { display: block; }
+#main-page.hidden { display: none; }
+#viktorina-page { display: none; }
+#viktorina-page.active { display: block; }
+
+/* Responsive */
+@media (max-width: 700px) {
+  nav { padding: 1rem 1.2rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.2rem; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .hero-title { font-size: 3rem; }
+}
+
+/* Fade-in animations */
+.fade-in {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" onclick="goHome()">
+    <span class="phi">φ</span>
+    <span>Falsafa</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#nima">Falsafa nima</a></li>
+    <li><a href="#faylasuflar">Faylasuflar</a></li>
+    <li><a href="#tarix">Tarix</a></li>
+    <li><a href="#lugat">Lug'at</a></li>
+    <li><a href="#iqtiboslar">Iqtiboslar</a></li>
+  </ul>
+  <button class="nav-quiz-btn" onclick="openViktorina()">▷ Viktorina</button>
+</nav>
+
+<!-- ════════════════ MAIN PAGE ════════════════ -->
+<div id="main-page">
+
+<!-- HERO -->
+<section id="home" style="max-width:100%;padding-left:0;padding-right:0">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow fade-in">O'zbekiston · Falsafa portali · 2026</div>
+  <h1 class="hero-title fade-in">
+    Falsafa<br><em>Olamiga</em><br>Sayohat
+  </h1>
+  <p class="hero-subtitle fade-in">
+    "Bilim — abadiy boylikdir." Hikmatni izlayotgan har bir aql uchun
+    — Sharq va G'arb mutafakkirlari merosini bir joyda kashf eting.
+  </p>
+  <div class="hero-divider fade-in"></div>
+  <div class="hero-cards fade-in">
+    <a class="hero-card" href="#nima">
+      <div class="hero-card-label">Bo'lim 01</div>
+      <div class="hero-card-title">Falsafa nima</div>
+    </a>
+    <a class="hero-card" href="#faylasuflar">
+      <div class="hero-card-label">Bo'lim 02</div>
+      <div class="hero-card-title">Faylasuflar</div>
+    </a>
+    <a class="hero-card" href="#tarix">
+      <div class="hero-card-label">Bo'lim 03</div>
+      <div class="hero-card-title">Tarix</div>
+    </a>
+    <a class="hero-card" onclick="openViktorina();return false;" href="#">
+      <div class="hero-card-label">Interaktiv</div>
+      <div class="hero-card-title">Viktorina</div>
+    </a>
+  </div>
+  <div class="scroll-hint">
+    <span>Pastga</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- FALSAFA NIMA -->
+<section id="nima">
+  <div class="section-eyebrow fade-in">Ta'rif</div>
+  <h2 class="section-title fade-in">Falsafa <em>nima?</em></h2>
+  <div class="section-rule fade-in"></div>
+  <p class="intro-text fade-in">
+    Yunoncha "philosophia" so'zidan — philo (sevish) + sophia (donolik).
+    Borliq, bilim, axloq va go'zallik haqidagi asosiy savollarni o'rganuvchi fan va hayot yo'li.
+  </p>
+  <div class="definitions-grid fade-in">
+    <div class="def-card">
+      <div class="def-card-num">01</div>
+      <div class="def-card-source">Al-Forobiy · 870–950</div>
+      <div class="def-card-text">"Falsafa — mavjud narsalarni ularning haqiqiy tabiati bo'yicha bilishdir."</div>
+      <div class="def-card-trad">Sharq faylasufi, mantiq va siyosat ilmining rivojlanishiga ulkan hissa qo'shgan. Arastu va Aflotunni islom bilan uyg'unlashtirdi.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-card-num">02</div>
+      <div class="def-card-source">Sokrat · m.av. 469–399</div>
+      <div class="def-card-text">"Tekshirilmagan hayot — yashashga arzimaydigan hayotdir."</div>
+      <div class="def-card-trad">G'arb falsafasining asoschilaridan biri. O'z-o'zini bilish va savollar berish orqali haqiqatni topishni o'rgatdi. Suhbat (dialektika) metodini yaratdi.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-card-num">03</div>
+      <div class="def-card-source">Ibn Sino · 980–1037</div>
+      <div class="def-card-text">"Ruh tanadan mustaqil: hech narsa bo'lmasa ham, u o'zini his qiladi."</div>
+      <div class="def-card-trad">Tib va falsafada inqilob qildi. "Uchuvchan odam" fikri orqali ong va o'z-o'zini anglash masalasini yangi bosqichga olib chiqdi.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-card-num">04</div>
+      <div class="def-card-source">Arastu · m.av. 384–322</div>
+      <div class="def-card-text">"Falsafa hayratdan boshlanadi — va to'g'ri hayot baxtda yakunlanadi."</div>
+      <div class="def-card-trad">Mantiq, biologiya, siyosat, etika va metafizikada qoida yaratdi. "Fazilatli hayot" (eudaimonia) g'oyasi bugungi kunda ham muhimligini saqlab kelmoqda.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-card-num">05</div>
+      <div class="def-card-source">Kant · 1724–1804</div>
+      <div class="def-card-text">"Ustimizda yulduzli osmon va ichimizda axloqiy qonun — bular ruhimni hayrat bilan to'ldiradi."</div>
+      <div class="def-card-trad">Zamonaviy falsafaning burilib kelgan nuqtasi. Bilimning chegaralarini va axloqning universal asoslarini aniqladi.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-card-num">06</div>
+      <div class="def-card-source">Rumiy · 1207–1273</div>
+      <div class="def-card-text">"Ishq — falsafaning ota-onasi: u tushuntirilmaydi, balki yashab o'tiladi."</div>
+      <div class="def-card-trad">Tasavvuf falsafasining cho'qqisi. She'riy metafora orqali Alloh, inson va koinot o'rtasidagi rishta haqidagi eng chuqur g'oyalarni ifoda etdi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAYLASUFLAR -->
+<section id="faylasuflar">
+  <div class="section-eyebrow fade-in">Mutafakkirlar</div>
+  <h2 class="section-title fade-in">Buyuk <em>faylasuflar</em></h2>
+  <div class="section-rule fade-in"></div>
+  <div class="phil-filter fade-in">
+    <button class="phil-filter-btn active" onclick="filterPhil('all',this)">Barchasi</button>
+    <button class="phil-filter-btn" onclick="filterPhil('sharq',this)">Sharq</button>
+    <button class="phil-filter-btn" onclick="filterPhil('garb',this)">G'arb</button>
+    <button class="phil-filter-btn" onclick="filterPhil('etika',this)">Etika</button>
+    <button class="phil-filter-btn" onclick="filterPhil('metafizika',this)">Metafizika</button>
+  </div>
+  <div class="phil-grid fade-in" id="phil-grid"></div>
+</section>
+
+<!-- TARIX -->
+<section id="tarix">
+  <div class="section-eyebrow fade-in">Xronologiya</div>
+  <h2 class="section-title fade-in">Falsafa <em>tarixi</em></h2>
+  <div class="section-rule fade-in"></div>
+  <div class="timeline fade-in" id="timeline"></div>
+</section>
+
+<!-- LUG'AT -->
+<section id="lugat">
+  <div class="section-eyebrow fade-in">Atamalar</div>
+  <h2 class="section-title fade-in">Falsafa <em>lug'ati</em></h2>
+  <div class="section-rule fade-in"></div>
+  <div class="search-wrap fade-in">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" placeholder="Atama qidirish..." id="gloss-search" oninput="filterGloss()">
+  </div>
+  <div class="glossary-grid fade-in" id="glossary-grid"></div>
+</section>
+
+<!-- IQTIBOSLAR -->
+<section id="iqtiboslar">
+  <div class="section-eyebrow fade-in">Hikmatlar</div>
+  <h2 class="section-title fade-in">Buyuk <em>iqtiboslar</em></h2>
+  <div class="section-rule fade-in"></div>
+  <div class="quote-carousel fade-in" id="quote-carousel">
+    <button class="quote-prev" onclick="prevQuote()">‹</button>
+    <button class="quote-next" onclick="nextQuote()">›</button>
+    <div id="quote-slides"></div>
+  </div>
+  <div class="quote-nav" id="quote-nav"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="phi-logo">φ</div>
+      <div class="footer-brand-name">Falsafa Olamiga Sayohat</div>
+      <div class="footer-brand-tagline">Bilim — abadiy boylikdir</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Bo'limlar</div>
+      <ul class="footer-links">
+        <li><a href="#nima">Falsafa nima</a></li>
+        <li><a href="#faylasuflar">Faylasuflar</a></li>
+        <li><a href="#tarix">Tarix</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Interaktiv</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="openViktorina();return false;">Viktorina</a></li>
+        <li><a href="#lugat">Lug'at</a></li>
+        <li><a href="#iqtiboslar">Iqtiboslar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Falsafa Olamiga Sayohat · Akademik loyiha · O'zbekiston</span>
+    <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  </div>
+</footer>
+
+</div><!-- /#main-page -->
+
+<!-- ════════════════ VIKTORINA PAGE ════════════════ -->
+<div id="viktorina-page">
+  <div class="quiz-header">
+    <div class="section-eyebrow" style="text-align:center">Falsafa · Bilim sinov</div>
+    <h2 class="section-title" style="text-align:center">Falsafa <em>Viktorinasi</em></h2>
+    <div class="section-rule" style="margin:1.5rem auto 0"></div>
+  </div>
+  <div id="quiz-body">
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-top">
+        <span id="q-counter">Savol 1 / 10</span>
+        <span id="q-score-live">0 to'g'ri</span>
+      </div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="q-progress" style="width:10%"></div></div>
+    </div>
+    <div class="quiz-q-num" id="q-num">01</div>
+    <div class="quiz-question" id="q-text"></div>
+    <div class="quiz-options" id="q-options"></div>
+    <div class="quiz-feedback" id="q-feedback"></div>
+    <button class="quiz-next-btn" id="q-next" onclick="nextQuestion()">Keyingi savol →</button>
+  </div>
+  <div class="quiz-result" id="quiz-result">
+    <div class="result-score-wrap">
+      <div class="result-circle">
+        <div class="result-score-num" id="r-score">0</div>
+        <div class="result-score-label">/ 10</div>
+      </div>
+    </div>
+    <h3 class="result-title" id="r-title"></h3>
+    <p class="result-desc" id="r-desc"></p>
+    <div class="result-breakdown">
+      <div class="rb-item">
+        <div class="rb-num correct" id="r-correct">0</div>
+        <div class="rb-label">To'g'ri</div>
+      </div>
+      <div class="rb-item">
+        <div class="rb-num wrong" id="r-wrong">0</div>
+        <div class="rb-label">Noto'g'ri</div>
+      </div>
+      <div class="rb-item">
+        <div class="rb-num" style="color:var(--gold)" id="r-pct">0%</div>
+        <div class="rb-label">Natija</div>
+      </div>
+    </div>
+    <div class="result-btns">
+      <button class="btn-primary" onclick="restartQuiz()">↺ Qayta urinish</button>
+      <button class="btn-secondary" onclick="goHome()">← Bosh sahifa</button>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2rem">
+    <button class="btn-secondary" onclick="goHome()">← Bosh sahifaga qaytish</button>
+  </div>
+</div>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────
+const PHILOS = [
+  {name:'Al-Forobiy',era:'870–950',region:'Sharq · Markaziy Osiyo',quote:'Fozil shahar — aqliy komillik asosida qurilgan jamiyatdir.',tags:['sharq','metafizika','siyosat']},
+  {name:'Ibn Sino',era:'980–1037',region:'Sharq · Buxoro',quote:'Ruh tanadan mustaqil: ushlab turuvchi hech narsa yo\'lmasa ham, u o\'zini his qiladi.',tags:['sharq','metafizika','psixologiya']},
+  {name:'Al-Beruniy',era:'973–1048',region:'Sharq · Xorazm',quote:'Haqiqatni bilmoq uchun hamma xalqlarning ilmiga murojaat qilish kerak.',tags:['sharq','empirizm','fan']},
+  {name:'Al-G\'azzoliy',era:'1058–1111',region:'Sharq · Eron',quote:'Bilmasligini bilish — bu haqiqiy bilimning boshlanishidir.',tags:['sharq','metafizika','etika']},
+  {name:'Rumiy',era:'1207–1273',region:'Sharq · Balx → Konya',quote:'Ishq — falsafaning ota-onasi.',tags:['sharq','tasavvuf','estetika']},
+  {name:'Sokrat',era:'m.av. 469–399',region:'G\'arb · Afina',quote:'Tekshirilmagan hayot — yashashga arzimaydigan hayotdir.',tags:['garb','etika','dialektika']},
+  {name:'Aflotun',era:'m.av. 428–348',region:'G\'arb · Afina',quote:'Falsafa — o\'limga tayyorlanishdir.',tags:['garb','metafizika','siyosat']},
+  {name:'Arastu',era:'m.av. 384–322',region:'G\'arb · Stagira',quote:'Inson — tabiatdan siyosiy hayvondir.',tags:['garb','etika','mantiq']},
+  {name:'Dekart',era:'1596–1650',region:'G\'arb · Frantsiya',quote:'"O\'ylayman — demak, mavjudman" (Cogito ergo sum).',tags:['garb','metafizika','gnoseologiya']},
+  {name:'Kant',era:'1724–1804',region:'G\'arb · Köningsberg',quote:'Boshqani vosita emas — maqsad sifatida ko\'r.',tags:['garb','etika','gnoseologiya']},
+  {name:'Nitsshe',era:'1844–1900',region:'G\'arb · Germaniya',quote:'Xudo o\'ldi. Endi o\'zimiz ustun inson bo\'lishimiz kerak.',tags:['garb','etika','ekzistentsializm']},
+  {name:'Ibn Rushd',era:'1126–1198',region:'Sharq · Andalusiya',quote:'Aql bilan din ziddiyatda emas — ikkalasi ham haqiqatga olib boradi.',tags:['sharq','metafizika','mantiq']},
+];
+
+const TIMELINE = [
+  {era:'M.av. 600–400',title:'Qadimgi Yunoniston',desc:'Fales, Pifagor, Geraklit singari presokratiklar borliq va tabiatni tushuntirishga uringan. Sokrat, Platon va Aristotel bilan falsafaning oltin davri boshlandi.',names:['Fales','Pifagor','Sokrat','Platon','Aristotel'],detail:'Bu davrda falsafa dindan ajralib, mustaqil fan sifatida shakllanadi. "Arche" (birlamchi asos) masalasi — hamma narsaning asosida nima bor: suv (Fales), havo, olov yoki son (Pifagor)?'},
+  {era:'M.av. 300 — M. 500',title:'Ellenistik va Rim davri',desc:'Stoiklar, Epikurchilar va Skeptiklar etika va baxt masalasiga e\'tibor qaratdi. Rim falsafasi amaliy tomonga burildi.',names:['Zenon','Epikur','Tsitseron','Mark Avreliy'],detail:'Stoikizm: fazilatda baxt. Epikurizm: lazzatda baxt (ammo oddiy va ma\'naviy lazzat). Skeptitsizm: hech narsaga ishonmaslik — bu ham huzur beradi.'},
+  {era:'VIII–XIII asrlar',title:'Islom oltin davri',desc:'Arab-islom faylasuflari qadimgi yunonlarni tarjima qilib, yanada rivojlantirdi. Sharq falsafasi jahon ilmining markaziga aylandi.',names:['Al-Kindiy','Al-Forobiy','Ibn Sino','Ibn Rushd','Al-G\'azzoliy'],detail:'Bag\'dod "Bayt ul-hikma" (Donolik uyi) dunyo ilmining markazi bo\'ldi. Arastu asarlari arabchaga tarjima qilindi va Evropa Uyg\'onish davriga shu orqali yetib keldi.'},
+  {era:'XI–XV asrlar',title:'Sxolastika va O\'rta asr',desc:'Diniy falsafa rivojlandi. Foma Akvinskiy Arastu va xristian teologiyasini birlashtirdi. Nominalizmvs realizm bahslari davom etdi.',names:['Anselm','Foma Akvinskiy','Dunsk Skot','Uilyam Okkam'],detail:'"Okkam usturi" — keraksiz tushunchalarni kesilishi kerak. Bu zamonaviy ilmiy fikrlashning asosiga aylandi.'},
+  {era:'XVI–XVII asrlar',title:'Uyg\'onish va zamonaviy falsafa',desc:'Dekart, Spinoza, Lokk va boshqalar yangi ilmiy inqilob bilan birga falsafani o\'zgartirdi. Aql va tajriba asosiy mezon bo\'ldi.',names:['Dekart','Spinoza','Lokk','Leibnits'],detail:'Ratsionalizm (Dekart, Spinoza) vs Empirizm (Lokk, Yum) bahsi — bilim aqldan keladimi yoki tajribadan? Bu bahs Kantgacha davom etdi.'},
+  {era:'XVIII–XX asrlar',title:'Zamonaviy falsafa',desc:'Kant, Hegel, Marks, Nitsshe va ekzistentsialistlar falsafani yangi yo\'nalishga olib chiqdi. Ong, erkinlik va jamiyat markazga keldi.',names:['Kant','Hegel','Marks','Nitsshe','Sartr','Kamyu'],detail:'Nitsshe va Sartr "Xudo o\'ldi — inson o\'z qadriyatlarini o\'zi yaratishi kerak" dedi. Bu zamonaviy dunyoning asosiy muammosiga aylanib qoldi.'},
+];
+
+const GLOSSARY = [
+  {term:'Ontologiya',origin:'yunon: ontos (borliq) + logos (fan)',def:'Borliq, mavjudlik va haqiqatning tabiatini o\'rganadigan falsafaning asosiy sohasi. "Nima mavjud?" degan savolga javob qidiradi.'},
+  {term:'Epistemologiya',origin:'yunon: episteme (bilim) + logos',def:'Bilimning kelib chiqishi, tabiati, chegaralari va ishonchliligi haqidagi falsafiy ta\'limot. "Biz qanday bilamiz?" savoliga javob beradi.'},
+  {term:'Metafizika',origin:'yunon: meta (keyin) + physika',def:'Tabiat fanidan narida joylashgan masalalar — borliq, vaqt, fazo, sabab-oqibat va ong haqidagi chuqur savollarni o\'rganadi.'},
+  {term:'Etika',origin:'yunon: ethos (odat, xarakter)',def:'To\'g\'ri va noto\'g\'ri, yaxshi va yomon xulq-atvor haqidagi falsafiy fan. Axloqiy qarorlar qabul qilish mezonlarini o\'rganadi.'},
+  {term:'Estetika',origin:'yunon: aisthesis (his qilish)',def:'Go\'zallik, san\'at va badiiy tajriba haqidagi falsafa sohasi. "Go\'zallik nima?" va "San\'at nima?" savollariga javob qidiradi.'},
+  {term:'Dialektika',origin:'yunon: dialektike (suhbat san\'ati)',def:'Qarama-qarshi fikrlar bahsi orqali haqiqatga yetishish usuli. Hegel va Marks tomonidan tarixiy rivojlanish qonuni sifatida qo\'llandi.'},
+  {term:'Empirizm',origin:'yunon: empeiria (tajriba)',def:'Bilimning asosiy manbai tajriba va kuzatuv deb hisoblash ta\'limoti. Lokk, Yum va Berkli uning asosiy vakillari.',},
+  {term:'Ratsionalizm',origin:'lot: ratio (aql)',def:'Bilimning asosiy manbai aql va tug\'ma g\'oyalar deb hisoblash. Dekart, Spinoza va Leibnits bu yo\'nalish namoyondalari.'},
+  {term:'Tasavvuf',origin:'arab: suf (jun kiyim)',def:'Islom mistik falsafasi. Alloh bilan bevosita ma\'naviy aloqa o\'rnatishni maqsad qilgan ichki yo\'l. Rumiy va Xayyom uning yirik namoyandalari.'},
+  {term:'Stoitsizm',origin:'yunon: Stoa (ustunli ayvon)',def:'Tashqi hodisalarga befarq bo\'lish va faqat o\'z irodangizga bog\'liq bo\'lgan narsalarga e\'tibor qaratishni o\'rgatuvchi antik falsafa maktabi.'},
+  {term:'Ekzistentsializm',origin:'lot: existentia (mavjudlik)',def:'"Mavjudlik mohiyatdan oldin keladi" — inson o\'z mohiyatini o\'zi yaratadi. Sartr, Kamyu, Xaydegger bu ta\'limotni rivojlantirdi.'},
+  {term:'Nominalizm',origin:'lot: nomen (ism)',def:'Umumiy tushunchalar (fazilatlar, turlar) haqiqiy emas, faqat nomlar — degan ta\'limot. O\'rta asrlar falsafasining asosiy bahsi.'},
+];
+
+const QUOTES = [
+  {text:'Tekshirilmagan hayot — yashashga arzimaydigan hayotdir.',author:'Sokrat · m.av. 469–399'},
+  {text:'Bilim — bu kuch. Aqlli inson — dunyo egasi.',author:'Frensis Bekon · 1561–1626'},
+  {text:'Ruh tanadan mustaqil: ushlab turuvchi hech narsa yo\'lmasa ham, u o\'zini his qiladi.',author:'Ibn Sino · 980–1037'},
+  {text:'Ikki narsa ruhimni doim hayrat va hurmat bilan to\'ldiradi: ustimizda yulduzli osmon va ichimizda axloqiy qonun.',author:'Immanuil Kant · 1724–1804'},
+  {text:'Ishqsiz aql — go\'yo qanot singan qush: ucha olmaydi.',author:'Jalolid din Rumiy · 1207–1273'},
+  {text:'Falsafa — o\'limga tayyorlanishdir.',author:'Aflotun · m.av. 428–348'},
+  {text:'Fozil shahar — aqliy komillik asosida qurilgan jamiyatdir.',author:'Al-Forobiy · 870–950'},
+  {text:'Haqiqatni bilmoq uchun hamma xalqlarning ilmiga murojaat qilish kerak.',author:'Al-Beruniy · 973–1048'},
+];
+
+// ─── QUIZ DATA ──────────────────────────────────────────
+const QUESTIONS = [
+  {q:'Al-Forobiy qaysi davlat hududida tug\'ilgan?',opts:['Xitoy','O\'rta Osiyo (Foriob)','Hindiston','Eron'],ans:1,explain:'"Ikkinchi o\'qituvchi" deb nom olgan Al-Forobiy 870-yilda hozirgi Qozog\'iston-O\'zbekiston chegarasi yaqinidagi Foriob shahrida tug\'ilgan.'},
+  {q:'Ibn Sinoning "uchuvchan odam" fikri qaysi masalani yoritadi?',opts:['Tabiat va fan munosabati','Ruh tanadan mustaqil ekanligini','Ijtimoiy adolat g\'oyasini','Xudo mavjudligini isbotlash'],ans:1,explain:'Ibn Sino "agar odam havoda uchib, tanasini his qilmasa ham, o\'zini his qiladi" deb ong va ruhning mustaqilligini isbotladi.'},
+  {q:'Sokrat qaysi falsafiy metodning yaratuvchisi?',opts:['Deduktsiya','Induktsiya','Mayevtika (savol-javob)','Sillogizm'],ans:2,explain:'Sokrat "mayevtika" — ruhning "doya" usuli orqali haqiqatni tug\'dirish metodini yaratdi. Suhbat va savol berish orqali haqiqatni kashf etdi.'},
+  {q:'Kant etikasining asosiy tamoyili qaysi?',opts:['Baxt uchun hamma narsa mumkin','Boshqani vosita emas, maqsad sifatida ko\'r','Kuchli tomonida haqiqat','Lazzat axloqning mezoni'],ans:1,explain:'Kant "kategorik imperativ" — axloqiy qonunning asosi: boshqa insonga vosita sifatida muomalada bo\'lma, uni maqsad sifatida ko\'r.'},
+  {q:'Qaysi buyuk faylasuf "Fozil shahar" (al-Madina al-Fadila) g\'oyasini ilgari surgan?',opts:['Ibn Sino','Al-Beruniy','Al-Forobiy','Al-G\'azzoliy'],ans:2,explain:'Al-Forobiy o\'zining "Fozil shahar aholisining qarashlari" asarida ideal davlatni tasvirladi: faylasuf-qirol boshqaradigan, aqlga asoslangan jamiyat.'},
+  {q:'"Cogito ergo sum" (O\'ylayman — demak, mavjudman) kimga tegishli?',opts:['Arastu','Rene Dekart','Barux Spinoza','Devid Yum'],ans:1,explain:'Dekart 1637-yilda bu formulaga keldi: hamma narsaga shubha qilish mumkin, lekin shubha qilayotgan ongning mavjudligiga emas.'},
+  {q:'Arastu ta\'limotida "eudaimonia" nima ma\'noni anglatadi?',opts:['Boylik','Shuhrat','Baxt va gullab-yashnash','Kuch'],ans:2,explain:'Arastu uchun "eudaimonia" — to\'liq hayot, fazilatli yashash. Bu faqat lazzat emas, balki inson tabiatiga mos ravishda yashashdir.'},
+  {q:'Islom falsafasida "Bayt ul-hikma" (Donolik uyi) qaysi shaharda joylashgan edi?',opts:['Damashq','Bag\'dod','Qohira','Samarqand'],ans:1,explain:'IX asrda Bag\'dodda tashkil etilgan "Bayt ul-hikma" — Arastu va boshqa yunon faylasuflarining asarlari arabchaga tarjima qilingan, dunyo ilmining markazi.'},
+  {q:'Nitsshe "Xudo o\'ldi" jumlasini qaysi asarida yozgan?',opts:['Aqlning tanqidi','Zardusht shunday dedi','Davlat','Lazzat haqida'],ans:1,explain:'"Also sprach Zarathustra" (1883–1885) asarida Nitsshe zamonaviy dunyoda diniy qadriyatlarning yo\'qolishini va yangi qadriyatlar yaratish zarurligini e\'lon qildi.'},
+  {q:'Rumiy falsafasida asosiy tushuncha qaysi?',opts:['Kuch va iroda','Aql va mantiq','Ishq va ilohiy yaqinlik','Moddiy boylik'],ans:2,explain:'Rumiy uchun "ishq" — nafaqat insonlar o\'rtasida, balki inson va ilohiy manba o\'rtasidagi tortishish. Masnaviy va Devoni Kabir shu g\'oya atrofida qurilgan.'},
+];
+
+// ─── PHILOSOPHERS RENDER ──────────────────────────────
+const philGrid = document.getElementById('phil-grid');
+function renderPhil(filter) {
+  const list = filter === 'all' ? PHILOS : PHILOS.filter(p => p.tags.includes(filter));
+  philGrid.innerHTML = list.map(p => `
+    <div class="phil-card">
+      <div class="phil-card-era">${p.era}</div>
+      <div class="phil-card-name">${p.name}</div>
+      <div class="phil-card-region">${p.region}</div>
+      <div class="phil-card-quote">"${p.quote}"</div>
+      <div class="phil-card-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+renderPhil('all');
+function filterPhil(filter, btn) {
+  document.querySelectorAll('.phil-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPhil(filter);
+}
+
+// ─── TIMELINE ─────────────────────────────────────────
+const tlEl = document.getElementById('timeline');
+tlEl.innerHTML = TIMELINE.map((t,i) => `
+  <div class="tl-item" onclick="toggleTL(${i})">
+    <div class="tl-dot"></div>
+    <div class="tl-era">${t.era}</div>
+    <h3 class="tl-title">${t.title}</h3>
+    <p class="tl-desc">${t.desc}</p>
+    <div class="tl-names">${t.names.map(n=>`<span class="tl-name">${n}</span>`).join('')}</div>
+    <div class="tl-detail" id="tld-${i}">
+      <div class="tl-detail-inner">${t.detail}</div>
+    </div>
+  </div>
+`).join('');
+function toggleTL(i) {
+  const el = document.getElementById('tld-'+i);
+  el.classList.toggle('open');
+}
+
+// ─── GLOSSARY ─────────────────────────────────────────
+const glossGrid = document.getElementById('glossary-grid');
+function renderGloss(list) {
+  glossGrid.innerHTML = list.map(g => `
+    <div class="gloss-card">
+      <div class="gloss-term">${g.term}</div>
+      <div class="gloss-origin">${g.origin}</div>
+      <div class="gloss-def">${g.def}</div>
+    </div>
+  `).join('');
+}
+renderGloss(GLOSSARY);
+function filterGloss() {
+  const q = document.getElementById('gloss-search').value.toLowerCase();
+  renderGloss(GLOSSARY.filter(g =>
+    g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)
+  ));
+}
+
+// ─── QUOTES ───────────────────────────────────────────
+let qIdx = 0;
+const qSlides = document.getElementById('quote-slides');
+const qNav = document.getElementById('quote-nav');
+function renderQuotes() {
+  qSlides.innerHTML = QUOTES.map((q,i) => `
+    <div class="quote-slide${i===0?' active':''}" id="qs-${i}">
+      <div class="quote-marks">"</div>
+      <div class="quote-text-big">${q.text}</div>
+      <div class="quote-author">— ${q.author}</div>
+    </div>
+  `).join('');
+  qNav.innerHTML = QUOTES.map((_,i) => `
+    <button class="quote-dot${i===0?' active':''}" onclick="goQuote(${i})"></button>
+  `).join('');
+}
+renderQuotes();
+function goQuote(i) {
+  document.getElementById('qs-'+qIdx)?.classList.remove('active');
+  document.querySelectorAll('.quote-dot')[qIdx]?.classList.remove('active');
+  qIdx = i;
+  document.getElementById('qs-'+qIdx)?.classList.add('active');
+  document.querySelectorAll('.quote-dot')[qIdx]?.classList.add('active');
+}
+function prevQuote() { goQuote((qIdx-1+QUOTES.length)%QUOTES.length); }
+function nextQuote() { goQuote((qIdx+1)%QUOTES.length); }
+setInterval(() => nextQuote(), 5000);
+
+// ─── VIKTORINA ────────────────────────────────────────
+let curQ = 0, score = 0, answered = false;
+
+function openViktorina() {
+  document.getElementById('main-page').classList.add('hidden');
+  document.getElementById('viktorina-page').classList.add('active');
+  curQ = 0; score = 0;
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-body').style.display = 'block';
+  window.scrollTo(0,0);
+  loadQuestion();
+}
+function goHome() {
+  document.getElementById('viktorina-page').classList.remove('active');
+  document.getElementById('main-page').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function loadQuestion() {
+  answered = false;
+  const q = QUESTIONS[curQ];
+  document.getElementById('q-counter').textContent = `Savol ${curQ+1} / ${QUESTIONS.length}`;
+  document.getElementById('q-score-live').textContent = `${score} to'g'ri`;
+  document.getElementById('q-progress').style.width = ((curQ+1)/QUESTIONS.length*100)+'%';
+  document.getElementById('q-num').textContent = String(curQ+1).padStart(2,'0');
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-feedback').classList.remove('show');
+  document.getElementById('q-next').classList.remove('show');
+  const letters = ['A','B','C','D'];
+  document.getElementById('q-options').innerHTML = q.opts.map((o,i) => `
+    <button class="quiz-option" onclick="selectOpt(${i})">
+      <span class="quiz-option-letter">${letters[i]}</span>
+      <span>${o}</span>
+    </button>
+  `).join('');
+}
+function selectOpt(i) {
+  if (answered) return;
+  answered = true;
+  const q = QUESTIONS[curQ];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.classList.add('selected'));
+  if (i === q.ans) {
+    opts[i].classList.add('correct'); score++;
+  } else {
+    opts[i].classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+  }
+  document.getElementById('q-feedback').textContent = q.explain;
+  document.getElementById('q-feedback').classList.add('show');
+  document.getElementById('q-score-live').textContent = `${score} to'g'ri`;
+  const nextBtn = document.getElementById('q-next');
+  nextBtn.textContent = curQ < QUESTIONS.length-1 ? 'Keyingi savol →' : 'Natijani ko\'rish →';
+  nextBtn.classList.add('show');
+}
+function nextQuestion() {
+  curQ++;
+  if (curQ >= QUESTIONS.length) { showResult(); return; }
+  loadQuestion();
+}
+function showResult() {
+  document.getElementById('quiz-body').style.display = 'none';
+  const res = document.getElementById('quiz-result');
+  res.classList.add('show');
+  document.getElementById('r-score').textContent = score;
+  document.getElementById('r-correct').textContent = score;
+  document.getElementById('r-wrong').textContent = QUESTIONS.length - score;
+  document.getElementById('r-pct').textContent = Math.round(score/QUESTIONS.length*100)+'%';
+  const pct = score/QUESTIONS.length;
+  const titles = [
+    [0,'Boshlang\'ich daraja','Falsafa dunyosi keng — davom eting!'],
+    [0.5,'Qoniqarli','Yaxshi bilim! Yana biroz mashq qiling.'],
+    [0.7,'Yaxshi natija','Falsafani yaxshi bilasiz!'],
+    [0.9,'Ajoyib!','Siz haqiqiy faylasuf tabiatiga egasiz!'],
+  ];
+  let t = titles[0];
+  for (const [th, ti, d] of titles) if (pct >= th) { t = [th,ti,d]; }
+  document.getElementById('r-title').textContent = t[1];
+  document.getElementById('r-desc').textContent = t[2];
+}
+function restartQuiz() {
+  curQ = 0; score = 0;
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-body').style.display = 'block';
+  loadQuestion();
+}
+
+// ─── FADE-IN ON SCROLL ─────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Hero initial load
+setTimeout(() => {
+  document.querySelectorAll('#home .fade-in').forEach((el,i) => {
+    setTimeout(() => el.classList.add('visible'), i*180);
+  });
+}, 100);
+</script>
+</body>
+</html>
